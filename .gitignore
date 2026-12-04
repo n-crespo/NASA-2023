@@ -1,3 +1,12 @@
 .DS_Store
 .vscode/
 *.*.vscode/
+
+# PVS build output
+pvsbin/
+
+# Editor backups and autosaves
+*~
+\#*#
+*.prf_
+*.pvs_
