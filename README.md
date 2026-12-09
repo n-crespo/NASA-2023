@@ -10,14 +10,11 @@
 Autonomous unmanned aircraft systems (UAS), like drones used for wildfire
 prevention and disaster response, are increasingly flown by untrusted AI-based
 controllers. Their safety systems need to work under every possible condition,
-not just the ones that come up in testing. During my internship, I designed two
-fallback systems for autonomous aircraft, braking and collision avoidance, and
-modeled them as hybrid programs (software control mixed with continuous physics)
-in Differential Dynamic Logic (dL). I then used the KeYmaera X and PVS theorem
-provers to build formally verified proofs about how they behave. The work
-follows the Runtime Assurance (RTA) pattern, where an untrusted controller runs
-freely while a monitor watches it and hands control to a verifiably safe
-fallback controller once danger is detected.
+not just the ones that come up in testing. Runtime Assurance (RTA) addresses
+this by letting the untrusted controller run freely while a monitor watches it,
+handing control to a verifiably safe fallback controller once danger is
+detected. During my internship, I worked on a dynamic braking system and a
+productive collision avoidance maneuver.
 
 ## 1. Dynamic Braking System
 
@@ -79,12 +76,19 @@ behaves as specified.
 
 ### My Work
 
-- I designed the scenario, the monitor's trigger conditions, and the fallback
-  maneuver.
-- I derived the minimum separation distance at which Drone A must start evading
-  to clear the corridor safely. I worked it out from the kinematic equations,
-  first assuming constant forward velocity and then for the general accelerating
-  case (see the paper, pp. 9–10).
+- Derived the minimum separation at which Drone A must start evading to clear
+  the corridor safely (see [pp.
+  9-10](Nicolas%20Crespo%20Final%20Research%20Paper.pdf)). In the worst case,
+  Drone A is already at full sideways speed $v_y$ toward the far wall, so it must
+  brake, reverse, and cross the full corridor width $T$ at maximum acceleration
+  $D$. At constant forward speed $v_x$, it covers $\Delta x =
+  v_x\left(\frac{T}{v_y} + \frac{3v_y}{2D}\right)$ before leaving the corridor, so
+  with both drones at that speed they must start at least $2\Delta x$ apart.
+- Extended the bound to a Drone B that may still accelerate up to its maximum
+  forward speed, replacing Drone B's half of that distance with a piecewise
+  bound.
+- Showed the maneuver only works if the corridor is wide enough for the drone to
+  stop its sideways motion before reaching the wall: $T \ge \frac{v_y^2}{2D}$.
 - Identified the proof techniques the full proof will need: differential
   invariants and differential ghosts, which reason about the motion without the
   potentially computationally expensive step of solving the drones' differential
