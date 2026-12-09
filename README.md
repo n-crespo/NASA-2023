@@ -31,12 +31,14 @@ exactly at the barrier $E$.
 
 Theorem (proved):
 
-$$
-x \le bf \land bf < E \land a > 0 \land v > 0 \;\rightarrow\; \\
-\Big\langle \big( \{x' = v,\ v' = a \ \&\ x \le bf\} \;\cup\;
+```math
+\begin{gathered}
+x \le bf \land bf < E \land a > 0 \land v > 0 \;\rightarrow \\
+\Big\langle \big( \{x' = v,\ v' = a \ \&\ x \le bf\} \;\cup\; \\
 (?x = bf;\ v_i := v;\ \{x' = v,\ v' = -\tfrac{v_i^2}{2(E - bf)} \ \&\ x \ge bf\}) \big)^{*} \Big\rangle
 \,(x = E \land v = 0)
-$$
+\end{gathered}
+```
 
 In other words, from any valid starting state, there exists a way for the system
 to run such that the drone comes to rest exactly at the barrier.
